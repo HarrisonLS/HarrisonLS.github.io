@@ -86,6 +86,11 @@ export const sidebar: DefaultTheme.Config["sidebar"] = {
       items: [{ text: "jsonb 使用语法", link: "/backEnd/postgres/jsonb" }],
     },
     {
+      text: "PostgreSQL",
+      collapsed: false,
+      items: [{ text: "jsonb 使用语法", link: "/backEnd/postgres/jsonb" }],
+    },
+    {
       text: "操作系统",
       collapsed: false,
       items: [
