@@ -41,12 +41,16 @@ export const nav: DefaultTheme.Config["nav"] = [
       { text: "NestJS", link: "/backEnd/nest/" },
       { text: "Docker", link: "/backEnd/docker/" },
       { text: "Rust", link: "/backEnd/rust/" },
+      { text: "PostgreSQL", link: "/backEnd/postgres/jsonb" },
       { text: "操作系统", link: "/backEnd/os/solved" },
     ],
   },
   {
     text: "AI",
-    items: [{ text: "提示词", link: "/ai/prompt/" }],
+    items: [
+      { text: "提示词", link: "/ai/prompt/" },
+      { text: "AI 应用开发", link: "/ai/engineering/" },
+    ],
     activeMatch: "^/ai",
   },
   {

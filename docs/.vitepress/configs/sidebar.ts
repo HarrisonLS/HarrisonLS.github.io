@@ -81,6 +81,11 @@ export const sidebar: DefaultTheme.Config["sidebar"] = {
       items: [{ text: "基础知识", link: "/backEnd/docker/" }],
     },
     {
+      text: "PostgreSQL",
+      collapsed: false,
+      items: [{ text: "jsonb 使用语法", link: "/backEnd/postgres/jsonb" }],
+    },
+    {
       text: "操作系统",
       collapsed: false,
       items: [
@@ -93,7 +98,27 @@ export const sidebar: DefaultTheme.Config["sidebar"] = {
     {
       text: "提示词",
       collapsed: false,
-      items: [{ text: "基础知识与技巧", link: "/ai/prompt/" }],
+      items: [
+        { text: "基础知识与技巧", link: "/ai/prompt/" },
+        { text: "开发向模板", link: "/ai/prompt/development" },
+        { text: "内容向模板", link: "/ai/prompt/content" },
+        { text: "工作流模板", link: "/ai/prompt/workflow" },
+      ],
+    },
+    {
+      text: "AI 应用开发",
+      collapsed: false,
+      items: [
+        { text: "知识地图", link: "/ai/engineering/" },
+        { text: "结构化输出", link: "/ai/engineering/structured-output" },
+        { text: "上下文窗口管理", link: "/ai/engineering/context-window" },
+        { text: "流式输出", link: "/ai/engineering/streaming" },
+        { text: "工具调用", link: "/ai/engineering/tool-calling" },
+        { text: "RAG", link: "/ai/engineering/rag" },
+        { text: "Agent", link: "/ai/engineering/agent" },
+        { text: "评估体系", link: "/ai/engineering/evals" },
+        { text: "可观测性与成本", link: "/ai/engineering/observability" },
+      ],
     },
   ],
   "/framework/": [
