@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="100%" role="img" aria-labelledby="title description" xml:lang="zh-CN" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#1e293b">
+  <title id="title">实时数仓链路：MySQL → Kafka → Doris</title>
+  <desc id="description">MySQL 经 CDC 采集（Canal / Debezium）投递到 Kafka Topic，由 Routine Load / Flink 导入 Doris，供 BI 或报表查询。各节点下方标注对应的监控项。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="1199" height="379" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="40" y="45" font-size="20" font-weight="700">实时数仓链路：MySQL → Kafka → Doris</text>
+  <path d="M32 72 H1168" fill="none" stroke="#e2e8f0"/>
+
+  <g fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)">
+    <path d="M162 202 H222"/>
+    <path d="M366 202 H426"/>
+    <path d="M570 202 H630"/>
+    <path d="M774 202 H834"/>
+    <path d="M978 202 H1038"/>
+  </g>
+
+  <g fill="#ffffff" stroke-width="2">
+    <rect x="19" y="160" width="142" height="84" rx="14" stroke="#2563eb"/>
+    <rect x="223" y="160" width="142" height="84" rx="14" stroke="#a855f7"/>
+    <rect x="427" y="160" width="142" height="84" rx="14" stroke="#f97316"/>
+    <rect x="631" y="160" width="142" height="84" rx="14" stroke="#64748b"/>
+    <rect x="835" y="160" width="142" height="84" rx="14" stroke="#22c55e"/>
+    <rect x="1039" y="160" width="142" height="84" rx="14" stroke="#94a3b8"/>
+  </g>
+  <g text-anchor="middle">
+    <g font-size="14" font-weight="700">
+      <text x="90" y="197">MySQL</text>
+      <text x="294" y="197">CDC 采集</text>
+      <text x="498" y="197">Kafka Topic</text>
+      <text x="702" y="197">Routine Load / Flink</text>
+      <text x="906" y="197">Doris</text>
+      <text x="1110" y="197">BI / 报表</text>
+    </g>
+    <g fill="#64748b">
+      <text x="90" y="220">OLTP · 交易真源</text>
+      <text x="294" y="220">Canal / Debezium</text>
+      <text x="498" y="220">分区事件流</text>
+      <text x="702" y="220">消费与导入</text>
+      <text x="906" y="220">OLAP · 列存分析</text>
+      <text x="1110" y="220">看板与指标</text>
+    </g>
+    <g fill="#64748b" font-size="13">
+      <text x="90" y="271">主从延迟</text>
+      <text x="294" y="271">采集延迟</text>
+      <text x="498" y="271">consumer lag</text>
+      <text x="702" y="271">导入成功率</text>
+      <text x="906" y="271">查询并发限制</text>
+      <text x="1110" y="271">口径对账</text>
+    </g>
+  </g>
+
+  <g fill="#ffffff">
+    <rect x="163" y="132" width="58" height="24" rx="6"/>
+    <rect x="356" y="132" width="80" height="24" rx="6"/>
+    <rect x="560" y="132" width="80" height="24" rx="6"/>
+    <rect x="764" y="132" width="80" height="24" rx="6"/>
+    <rect x="983" y="132" width="50" height="24" rx="6"/>
+  </g>
+  <g fill="#475569" font-size="15" text-anchor="middle">
+    <text x="192" y="149">binlog</text>
+    <text x="396" y="149">解析投递</text>
+    <text x="600" y="149">订阅消费</text>
+    <text x="804" y="149">批量导入</text>
+    <text x="1008" y="149">查询</text>
+  </g>
+</svg>
