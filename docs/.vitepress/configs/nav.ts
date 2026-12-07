@@ -42,6 +42,7 @@ export const nav: DefaultTheme.Config["nav"] = [
       { text: "Docker", link: "/backEnd/docker/" },
       { text: "Rust", link: "/backEnd/rust/" },
       { text: "PostgreSQL", link: "/backEnd/postgres/jsonb" },
+      { text: "中间件", link: "/backEnd/middleware/" },
       { text: "操作系统", link: "/backEnd/os/solved" },
     ],
   },

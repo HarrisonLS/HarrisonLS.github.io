@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="100%" role="img" aria-labelledby="title description" xml:lang="zh-CN" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" fill="#1e293b">
+  <title id="title">中间件数据链路总览</title>
+  <desc id="description">上方展示应用服务、Redis 和 MySQL 之间的同步读写；下方展示 Kafka 事件消费和 Doris 报表分析。虚线箭头表示缓存未命中回源或 binlog CDC 采集。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="1199" height="639" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="40" y="45" font-size="20" font-weight="700">中间件数据链路总览</text>
+  <g fill="#f1f5f9" fill-opacity="0.5">
+    <rect x="120" y="96" width="1048" height="208" rx="16"/>
+    <rect x="120" y="326" width="1048" height="304" rx="16"/>
+  </g>
+  <path d="M120 315 H1168" stroke="#cbd5e1" stroke-dasharray="5 5"/>
+  <g fill="#64748b" font-size="13" font-weight="600">
+    <text x="142" y="116">同步读写路径</text>
+    <text x="142" y="351">异步与分析路径</text>
+  </g>
+
+  <g fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arrow)">
+    <path d="M363 189 H489"/>
+    <path d="M711 189 H837" stroke-dasharray="6 5"/>
+    <path d="M252 227 V262 Q252 270 260 270 H940 Q948 270 948 262 V227"/>
+    <path d="M948 151 V140 Q948 132 940 132 H64 Q56 132 56 140 V514 Q56 522 64 522 H592 Q600 522 600 514 V482" stroke-dasharray="6 5"/>
+    <path d="M141 207 H111 Q103 207 103 215 V360 Q103 368 111 368 H592 Q600 368 600 376 V410"/>
+    <path d="M489 446 H363"/>
+    <path d="M711 446 H837"/>
+    <path d="M948 482 V547"/>
+  </g>
+
+  <g fill="#ffffff" stroke-width="2">
+    <rect x="142" y="152" width="220" height="74" rx="14" stroke="#3b82f6"/>
+    <rect x="490" y="152" width="220" height="74" rx="14" stroke="#ef4444"/>
+    <rect x="838" y="152" width="220" height="74" rx="14" stroke="#2563eb"/>
+    <rect x="142" y="411" width="220" height="70" rx="14" stroke="#64748b"/>
+    <rect x="490" y="411" width="220" height="70" rx="14" stroke="#f97316"/>
+    <rect x="838" y="411" width="220" height="70" rx="14" stroke="#22c55e"/>
+    <rect x="838" y="548" width="220" height="70" rx="14" stroke="#94a3b8"/>
+  </g>
+  <g text-anchor="middle">
+    <g font-size="16" font-weight="700">
+      <text x="252" y="183">应用服务</text>
+      <text x="600" y="183">Redis</text>
+      <text x="948" y="183">MySQL</text>
+      <text x="252" y="441">下游微服务</text>
+      <text x="600" y="441">Kafka</text>
+      <text x="948" y="441">Doris</text>
+      <text x="948" y="578">BI / 报表</text>
+    </g>
+    <g fill="#64748b">
+      <text x="252" y="205">业务接口 · 读写编排</text>
+      <text x="600" y="205">缓存 · 原子计数 · 分布式锁</text>
+      <text x="948" y="205">OLTP · 交易真源</text>
+      <text x="252" y="462">独立处理业务事件</text>
+      <text x="600" y="462">事件流 · 分区 · 削峰</text>
+      <text x="948" y="462">OLAP · 列存分析</text>
+      <text x="948" y="599">指标看板 · 自助分析</text>
+    </g>
+  </g>
+
+  <g fill="#ffffff">
+    <rect x="371" y="155" width="110" height="24" rx="6"/>
+    <rect x="731" y="155" width="86" height="24" rx="6"/>
+    <rect x="560" y="240" width="80" height="24" rx="6"/>
+    <rect x="256" y="493" width="144" height="24" rx="6"/>
+    <rect x="298" y="340" width="108" height="24" rx="6"/>
+    <rect x="343" y="383" width="166" height="24" rx="6"/>
+    <rect x="718" y="383" width="112" height="24" rx="6"/>
+    <rect x="960" y="503" width="80" height="24" rx="6"/>
+  </g>
+  <g fill="#475569" font-size="15" text-anchor="middle">
+    <text x="426" y="172">同步读写·缓存</text>
+    <text x="774" y="172">miss 回源</text>
+    <text x="600" y="257">事务写入</text>
+    <text x="328" y="510">binlog · CDC 采集</text>
+    <text x="352" y="357">业务事件投递</text>
+    <text x="426" y="400">订阅消费 · 解耦/削峰</text>
+    <text x="774" y="400">Routine Load</text>
+    <text x="1000" y="520">即席查询</text>
+  </g>
+</svg>
