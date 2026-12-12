@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real-World OS · 全球同步历史与规律图谱</title>
+  <link rel="stylesheet" href="./styles.css?v=12" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand" onclick="switchView('globe')">
+        <div class="brand-logo">OS</div>
+        <div>
+          <h1>Real-World OS</h1>
+          <p>古今中外同步演化 × 40条底层规律</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="主导航">
+        <button class="nav-tab active" data-view="globe">🌍 时空地球仪</button>
+        <button class="nav-tab" data-view="compare">📊 古今对照表</button>
+        <button class="nav-tab" data-view="models">🕸️ 规律图谱 (40)</button>
+      </nav>
+
+      <div class="header-right">
+        <a class="btn btn-sm" href="/works/" style="text-decoration:none;" title="返回五目十行作品集">← 返回主站</a>
+        <button class="cmd-trigger" id="cmdTriggerBtn">
+          <span>⌕ 搜索...</span>
+          <span class="kbd">⌘K</span>
+        </button>
+        <button class="btn btn-sm" id="notesDrawerBtn" title="查看我的所有历史与模型笔记">📝 笔记</button>
+        <button class="btn btn-sm" id="exportBtn">导出</button>
+        <button class="btn btn-sm" id="importBtn">导入</button>
+        <input type="file" id="importFile" accept=".json" class="hidden" />
+      </div>
+    </div>
+  </header>
+
+  <!-- 视图 1：全球同步 3D 时空地球仪 -->
+  <section id="globeView" class="globe-shell">
+    <div class="globe-stage">
+      <div class="globe-wrap" id="globeWrap">
+        <div id="globeContainer"></div>
+
+        <!-- 左上角：当前年份与全局本质 -->
+        <div class="hud-top" id="hudTop"></div>
+
+        <!-- 左下角：多文明图例与视角控制 -->
+        <div class="hud-bottom">
+          <button class="btn btn-sm" onclick="focusEpochGlobal()">🌍 全球视角</button>
+          <button class="btn btn-sm" id="rotateBtn" onclick="toggleRotate()">自转：关</button>
+          <div class="legend-pill">
+            <span><i class="dot" style="background:#f59e0b"></i>中国</span>
+            <span><i class="dot" style="background:#38bdf8"></i>欧洲</span>
+            <span><i class="dot" style="background:#a855f7"></i>美洲</span>
+            <span><i class="dot" style="background:#10b981"></i>中东/日本</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary reopen-btn hidden" id="reopenBtn" onclick="toggleInspector(false)">展开同期对照</button>
+      </div>
+
+      <!-- 右侧：同年代多文明精简对照面板 -->
+      <aside class="inspector" id="inspector">
+        <div class="inspector-head" id="inspectorHead"></div>
+        <div class="inspector-body" id="inspectorBody"></div>
+        <div class="inspector-foot" id="inspectorFoot"></div>
+      </aside>
+    </div>
+
+    <!-- 底部：Chronas 风格统一 5000 年时间轴 -->
+    <div class="timeline-dock">
+      <div class="tl-top">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="btn btn-sm btn-amber" id="playBtn" onclick="toggleAutoPlay()">▶ 穿越 5000 年</button>
+          <button class="btn btn-sm" id="speedBtn" onclick="togglePlaySpeed()">1x</button>
+        </div>
+        <div class="tl-slider-wrap">
+          <span style="font-size:11px;color:var(--text-dim);">前1500</span>
+          <input type="range" class="tl-slider" id="epochSlider" min="0" max="17" value="6" />
+          <span style="font-size:11px;color:var(--text-dim);">2026</span>
+        </div>
+        <div style="font-size:11px;color:var(--text-dim);">
+          <span class="kbd">←</span> <span class="kbd">→</span> 切换时刻 · <span class="kbd">Space</span> 播放 · 点击地球亮区聚焦
+        </div>
+      </div>
+
+      <div class="tl-scroll">
+        <div class="tl-nodes" id="tlNodes"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 视图 2：古今中外交叉对照大表 -->
+  <section id="compareView" class="page-container hidden">
+    <div class="page-head">
+      <div>
+        <h2 class="page-title">5000 年古今中外交叉对照表</h2>
+        <p class="page-sub">每一行定格同一历史时刻的全球并行演变，点击任意文明卡片立刻飞镜至 3D 地球仪。</p>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="compareSearch" placeholder="筛选年份、人物、制度（如 罗马、白银、1776、AI）..." />
+      </div>
+    </div>
+    <div class="compare-table-list" id="compareList"></div>
+  </section>
+
+  <!-- 视图 3：规律图谱（一屏全览 · 放射星环连线图谱 + 右侧常驻4行实战卡） -->
+  <section id="modelsView" class="graph-shell hidden">
+    <div class="graph-topbar">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="search-box" style="width:260px;">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="modelSearch" placeholder="搜索规律（高亮节点与连线）..." />
+        </div>
+        <div class="filter-group" id="domainFilters"></div>
+      </div>
+      <div class="filter-group">
+        <button class="filter-chip active" data-status="all">全部 (40)</button>
+        <button class="filter-chip" data-status="unread">未看</button>
+        <button class="filter-chip" data-status="read">已理解</button>
+        <button class="filter-chip" data-status="mastered">已内化</button>
+      </div>
+    </div>
+
+    <div class="graph-stage">
+      <div class="graph-canvas-wrap">
+        <svg id="radialGraphSvg" class="radial-svg" viewBox="0 0 920 720" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+      <aside class="graph-inspector" id="graphInspector">
+        <div class="drawer-head">
+          <div>
+            <div class="drawer-domain-badge" id="giBadge"></div>
+            <h2 class="drawer-title" id="giTitle">点击左侧星环任意节点</h2>
+          </div>
+        </div>
+        <div class="drawer-body" id="giBody"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 右侧抽屉：4 行实战卡片 / 我的笔记汇总 -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-domain-badge" id="drawerBadge"></div>
+        <h2 class="drawer-title" id="drawerTitle"></h2>
+      </div>
+      <button class="close-btn" id="closeDrawer">×</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- ⌘K 全局命令搜索 -->
+  <div class="modal-backdrop" id="cmdModal">
+    <div class="cmd-modal">
+      <div class="cmd-input-wrap">
+        <span style="color:var(--accent);">⌕</span>
+        <input type="text" id="cmdInput" placeholder="搜索 18 个历史时刻、中外文明事件或 40 条底层规律..." />
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./vendor/topojson-client.min.js"></script>
+  <script src="./vendor/globe.gl.min.js"></script>
+  <script src="./data.js?v=10"></script>
+  <script src="./lessons.js?v=10"></script>
+  <script src="./timeline-global.js?v=11"></script>
+  <script src="./app.js?v=12"></script>
+</body>
+</html>
