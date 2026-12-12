@@ -35,16 +35,18 @@ export interface WorkItem {
   url: string
   /** 源码仓库或说明链接（可选） */
   repo?: string
-  /** 图标 Emoji */
+  /** 图标 Emoji（无封面图时作为降级占位） */
   icon: string
+  /** 作品主页封面缩略图路径（建议 16:10，放在 docs/public/image/works/ 下） */
+  cover?: string
   /** 主题强调色 */
   accent?: string
   /** 状态标签 */
   status?: '已上线' | '持续迭代' | '实验中'
   /** 技术栈或主题标签 */
   tags: string[]
-  /** 核心亮点（2~3条短句） */
-  highlights: string[]
+  /** 核心亮点（可选） */
+  highlights?: string[]
   /** 更新时间 */
   updatedAt?: string
 }
