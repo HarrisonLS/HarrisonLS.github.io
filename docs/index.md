@@ -11,6 +11,9 @@ hero:
     alt: logo
   actions:
     - theme: brand
+      text: 个人作品
+      link: /works/
+    - theme: alt
       text: 前端导航
       link: /nav
     - theme: alt

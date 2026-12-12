@@ -5,6 +5,7 @@ import DefaultTheme from "vitepress/theme";
 import Visitor from "./components/Visitor.vue";
 import Copyright from "./components/Copyright.vue";
 import MNavLinks from "./components/MNavLinks.vue";
+import WorkShowcase from "./components/WorkShowcase.vue";
 import XMindEmbedViewer from "./components/XmindViewer.vue";
 import HomeStarfield from "./components/HomeStarfield.vue";
 import HomeLiquid from "./components/HomeLiquid.vue";
@@ -40,6 +41,7 @@ export default {
   },
   enhanceApp({ app }: { app: App }) {
     app.component("MNavLinks", MNavLinks);
+    app.component("WorkShowcase", WorkShowcase);
     app.component("XmindViewer", XMindEmbedViewer);
     app.provide("DEV", process.env.NODE_ENV === "development");
   },
